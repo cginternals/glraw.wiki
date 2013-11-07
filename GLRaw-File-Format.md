@@ -1,4 +1,4 @@
-## General Format
+### General Format
 `int32` Magic Number (`"c6f5"`)
 
 `uint64` Raw data position
