@@ -39,3 +39,6 @@ _Utf-8-encoded, null-terminated key string_
 _Utf-8-encoded, null-terminated key string_
 
 `double` Double value
+
+### Endianness
+Numbers are saved with little endian.
