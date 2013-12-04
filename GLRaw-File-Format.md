@@ -21,7 +21,5 @@
 
 `value` depends on type
 
-`int32` Integer value
-
 ### Endianness
 Numbers are saved with little endian.
