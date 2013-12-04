@@ -1,44 +1,24 @@
 ### General Format
-`int32` Magic number (`"c6f5"`)
+`uint32` Magic number (`0xC6F5`)
 
-`uint64` Raw data position
+`uint64` Raw data position (offset)
 
-`uint32` Number of string properties
-
-_String properties_
-
-`uint32` Number of integer properties
-
-_Integer properties_
-
-`uint32` Number of double properties
-
-_Double properties_
+`properties`
 
 `Raw data`
 
-### String property format
-`uint32` Byte size for Utf-8-encoded key string
+### properties format
 
-Utf-8-encoded, null-terminated key string
+`uint8` property type
 
-`uint32` Byte size of Utf-8-encoded value string
+1 - int32
+2 - double
+3 - string (null-terminated)
 
-_Utf-8-encoded, null-terminated value string_
-
-### Integer property format
-`uint32` Byte size for Utf-8-encoded key string
-
-_Utf-8-encoded, null-terminated key string_
+`key` null-terminated string
+`value` depends on type
 
 `int32` Integer value
-
-### Double property format
-`uint32` Byte size for Utf-8-encoded key string
-
-_Utf-8-encoded, null-terminated key string_
-
-`double` Double value
 
 ### Endianness
 Numbers are saved with little endian.
