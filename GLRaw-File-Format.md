@@ -1,5 +1,5 @@
 ### General Format
-`uint32` Magic number (`0xC6F5`)
+`uint16` Magic number (`0xC6F5`)
 
 `uint64` Raw data position (offset)
 
