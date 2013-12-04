@@ -18,6 +18,7 @@
 3 - `string` (null-terminated)
 
 `key` null-terminated string
+
 `value` depends on type
 
 `int32` Integer value
