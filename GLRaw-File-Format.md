@@ -11,9 +11,11 @@
 
 `uint8` property type
 
-1 - int32
-2 - double
-3 - string (null-terminated)
+1 - `int32`
+
+2 - `double`
+
+3 - `string` (null-terminated)
 
 `key` null-terminated string
 `value` depends on type
