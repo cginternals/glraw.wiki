@@ -29,4 +29,17 @@ _Raw Size:_ 259.896 kB
 ### Notes
 When you want to load a compressed image, use `glCompressedTexImage2D` instead of `glTexImage2D`.
 
+## Image Processing
+
+You can pass GLraw a fragment shader, which is applied just before the image is written into a file.
+
+### Example
+
+_Command:_ `glraw-cmd --shader data/blur.frag dog_on_pillows.jpg`
+_Fragment Shader:_ [link](https://github.com/hpicgs/glraw/blob/version-0.4/data/blur.frag)
+
+[Input](images/dog_on_pillow.png) | [Output](images/dog_on_pillow_blurred.png)
+
+
+
 
