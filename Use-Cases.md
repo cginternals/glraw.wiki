@@ -6,13 +6,13 @@ You can use GLraw to compress your textures and save memory on your graphics car
 
 ![Uncompressed Small Cat](images/uncompressed_cat_small.png)
 
-[Original](images/original_cat.png)  
 _Size:_ 884x558
 
 __Uncompressed__  
 [Image](images/uncompressed_cat.png) |
 [Detail](images/uncompressed_hair.png)
 
+_Command:_ `glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`  
 _Format:_ `GL_RGB`  
 _Type:_ `GL_UNSIGNED_BYTE`  
 _Raw Size:_ 1559.376 kB  
@@ -22,6 +22,7 @@ __Compressed__
 [Image](images/compressed_cat.png) |
 [Detail](images/compressed_hair.png)
 
+_Command:_ `glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`  
 _Compressed Format:_ `GL_COMPRESSED_RGB_S3TC_DXT1_EXT`  
 _Raw Size:_ 259.896 kB  
 
