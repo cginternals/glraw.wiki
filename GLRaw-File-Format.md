@@ -1,25 +1,20 @@
 ### General Format
-`uint16` Magic number (`0xC6F5`)
-
-`uint64` Raw data position (offset)
-
-`properties`
-
+`uint16` Magic number (`0xC6F5`)  
+`uint64` Raw data position (offset)  
+_Properties_  
 `Raw data`
 
-### properties format
+### Properties Format
 
-`uint8` property type
+`uint8` Property Type ID  
+`string` Key (null-terminated)  
+_Value_
 
-1 - `int32`
+### Property Types
 
-2 - `double`
-
+1 - `int32`    
+2 - `double`  
 3 - `string` (null-terminated)
-
-`key` null-terminated string
-
-`value` depends on type
 
 ### Endianness
 Numbers are saved with little endian.
