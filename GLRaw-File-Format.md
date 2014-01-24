@@ -16,7 +16,7 @@ The following section describes the .glraw file format.
 | **Property Type** | Value (null-terminated if type is string) |
 
 Predefined Property Types and associated IDs:
-`1`: `int32`, `2`: `double`, `3`: `string` (null-terminated), `4+`: user-defined
+`1`: `int32`, `2`: `double`, `3`: `string`, `4+`: user-defined
 
 #### Endianness
 
