@@ -2,36 +2,30 @@
 
 You can use *glraw* to compress your textures and save memory on your graphics card. If you haven't heard of texture compression yet, this [Wikipedia article](http://en.wikipedia.org/wiki/Texture_compression) should be a good starting point. Basically you lose some visual quality in favor of less used bandwidth and memory.
 
-### Example
-![Uncompressed Small Cat][[/images/uncompressed_cat.png|width=100px]]
+#### Example
 
-_Size:_ 884x558
+Command for creating an uncompressed raw file:
+`>glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`
 
-__Uncompressed__  
-[Image](images/uncompressed_cat.png)|[Detail](images/uncompressed_hair.png)
+Command for creating a compressed raw file: 
+`>glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`  
 
-_Command:_ `glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`  
-_Format:_ `GL_RGB`  
-_Type:_ `GL_UNSIGNED_BYTE`  
-_Raw Size:_ 1559.376 kB  
+|     | uncompressed | compressed |
+| ------------ | ------------ | ------------- |
+| Result | [[images/uncompressed_cat.png|alt=uncompressed cat]] [show full size capture](images/uncompressed_cat.png) | [[images/compressed_cat.png|alt=compressed cat]] [show full size capture](images/compressed_cat.png) |
+| Detail | [[images/uncompressed_cat_detail.png|alt=uncompressed cat detail]] | [[images/compressed_cat_detail.png|alt=compressed cat detail]] |
+| Size | 882px x 586px, **1559.38 KiB** | 882px x 586px, **259.90 KiB** (ratio: 6:1) | 
+| Format | `GL_RGB` | `GL_COMPRESSED_RGB_S3TC_DXT1_EXT` |
+| Type | `GL_UNSIGNED_BYTE` | - |
 
-
-__Compressed__  
-[Image](images/compressed_cat.png) |
-[Detail](images/compressed_hair.png)
-
-_Command:_ `glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`  
-_Compressed Format:_ `GL_COMPRESSED_RGB_S3TC_DXT1_EXT`  
-_Raw Size:_ 259.896 kB  
-
-### Notes
+#### Notes
 When you want to load a compressed image, use `glCompressedTexImage2D` instead of `glTexImage2D`.
 
 ## Image Processing
 
-You can pass GLraw a fragment shader, which is applied just before the image is written into a file.
+You can pass *glraw* a fragment shader, which is applied just before the image is written into its target file.
 
-### Example
+#### Example
 
 __Blurring__  
 _Command:_ `glraw-cmd --shader data/blur.frag dog_on_pillows.jpg`  
