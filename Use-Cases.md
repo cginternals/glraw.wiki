@@ -1,16 +1,14 @@
 ## Texture Compression
 
-You can use GLraw to compress your textures and save memory on your graphics card. If you haven't heard of texture compression yet, this [Wikipedia article](http://en.wikipedia.org/wiki/Texture_compression) should be a good starting point. Basically you lose some visual quality in favor of less used bandwidth and memory.
+You can use *glraw* to compress your textures and save memory on your graphics card. If you haven't heard of texture compression yet, this [Wikipedia article](http://en.wikipedia.org/wiki/Texture_compression) should be a good starting point. Basically you lose some visual quality in favor of less used bandwidth and memory.
 
 ### Example
-
-![Uncompressed Small Cat](images/uncompressed_cat_small.png)
+![Uncompressed Small Cat][[/images/uncompressed_cat.png|width=100px]]
 
 _Size:_ 884x558
 
 __Uncompressed__  
-[Image](images/uncompressed_cat.png) |
-[Detail](images/uncompressed_hair.png)
+[Image](images/uncompressed_cat.png)|[Detail](images/uncompressed_hair.png)
 
 _Command:_ `glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`  
 _Format:_ `GL_RGB`  
