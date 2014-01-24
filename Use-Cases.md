@@ -4,12 +4,6 @@ You can use *glraw* to compress your textures and save memory on your graphics c
 
 #### Example
 
-Command for creating an uncompressed raw file:
-`>glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`
-
-Command for creating a compressed raw file: 
-`>glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`  
-
 |     | uncompressed | compressed |
 | ------------ | ------------ | ------------- |
 | Result | [[images/uncompressed_cat.png|alt=uncompressed cat]] [show full size capture](images/uncompressed_cat.png) | [[images/compressed_cat.png|alt=compressed cat]] [show full size capture](images/compressed_cat.png) |
@@ -17,6 +11,10 @@ Command for creating a compressed raw file:
 | Size | 882px x 586px, **1559.38 KiB** | 882px x 586px, **259.90 KiB** (ratio: 6:1) | 
 | Format | `GL_RGB` | `GL_COMPRESSED_RGB_S3TC_DXT1_EXT` |
 | Type | `GL_UNSIGNED_BYTE` | - |
+
+For these images, the following commands where used:
+ * Uncompressed: `>glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`
+ * Compressed: `>glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`
 
 #### Notes
 When you want to load a compressed image, use `glCompressedTexImage2D` instead of `glTexImage2D`.
