@@ -13,7 +13,7 @@ The following section describes the .glraw file format.
 |:---- |:----------- |
 | `uint8` | **Property Type ID** |  
 |`string` | Key (null-terminated) |
-| **Property Type** | Value (null-terminated if type is string) |
+| **Property Type** | Value (null-terminated if type is `string`) |
 
 Predefined Property Types and associated IDs:
 `1`: `int32`, `2`: `double`, `3`: `string`, `4+`: user-defined
