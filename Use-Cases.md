@@ -16,20 +16,55 @@ For these images, the following commands where used:
  * Uncompressed: `>glraw-cmd -f GL_RGB -t GL_UNSIGNED_BYTE image.png`
  * Compressed: `>glraw-cmd --compressed-format GL_COMPRESSED_RGB_S3TC_DXT1_EXT image.png`
 
-#### Notes
-When you want to load a compressed image, use `glCompressedTexImage2D` instead of `glTexImage2D`.
+**Note**: When you want to load a compressed image, use `glCompressedTexImage2D` instead of `glTexImage2D`.
 
 ## Image Processing
 
-You can pass *glraw* a fragment shader, which is applied just before the image is written into its target file.
+You can pass a fragment shader to *glraw*, which is executed within a temporary OpenGL context. The shader gets executed when all requested image modifiers were applied, just before the image is written into its target file.
 
 #### Example
 
-__Blurring__  
-_Command:_ `glraw-cmd --shader data/blur.frag dog_on_pillows.jpg`  
-_Fragment Shader:_ [Source](https://github.com/hpicgs/glraw/blob/version-0.4/data/blur.frag)
+With the following command, the input image can be blurred:
+`glraw-cmd --shader gaussblur.frag dog_on_pillows.png`
 
-[Input](images/dog_on_pillow.png) | [Output](images/dog_on_pillow_blurred.png)
+Source of `gaussblur.frag`:
+
+```glsl
+#version 330
+
+uniform sampler2D image;
+uniform int width;
+uniform int height;
+
+in vec2 texCoord;
+
+layout(location = 0) out vec4 fragColor;
+
+const int blurSize = 31;
+
+void main()
+{   
+    vec2 texelSize = 1.0 / vec2(width, height);
+
+    vec4 color = vec4(0.0);
+    vec2 hlim = vec2(-blurSize * 0.5 + 0.5);
+
+    for (int x = 0; x < blurSize; ++x) {
+        for (int y = 0; y < blurSize; ++y) {
+            vec2 offset = vec2(x, y);
+
+            offset += hlim;
+            offset *= texelSize;
+            
+            color += texture(image, texCoord + offset);
+        }
+    }
+    fragColor = color / (blurSize * blurSize);
+}
+``` 
+
+| [[images/dog_on_pillow.png|alt=dog on pillow input]] | [[images/dog_on_pillow_blurred.png|alt=dog on pillow output]] |
+| ------------ | ------------ |
 
 
 
