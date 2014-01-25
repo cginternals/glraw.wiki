@@ -41,7 +41,8 @@ Usable with option `--compressed-format`.
 
 Usable with option `--transform-mode`. Can only be used in conjuction with a scaling option.
 
- * `nearest` `linear`
+ * `nearest` 
+ * `linear`
 
 ### Aspect Ratio Modes
 Usable with option `--aspect-ratio-mode`. Can only be used in conjuction with a scaling option.
