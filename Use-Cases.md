@@ -8,7 +8,7 @@ You can use *glraw* to compress your textures and save memory on your graphics c
 | ------------ | ------------ | ------------- |
 | Result | [[images/uncompressed_cat.png|alt=uncompressed cat]] [show full size capture](images/uncompressed_cat.png) | [[images/compressed_cat.png|alt=compressed cat]] [show full size capture](images/compressed_cat.png) |
 | Detail | [[images/uncompressed_cat_detail.png|alt=uncompressed cat detail]] | [[images/compressed_cat_detail.png|alt=compressed cat detail]] |
-| Size | 882px x 586px, **1559.38 KiB** | 882px x 586px, **259.90 KiB** (ratio: 6:1) | 
+| Size | 1024px x 1024px, **4.00 MiB** | 1024px x 1024px, **0.50 MiB** | 
 | Format | `GL_RGB` | `GL_COMPRESSED_RGB_S3TC_DXT1_EXT` |
 | Type | `GL_UNSIGNED_BYTE` | - |
 
@@ -22,48 +22,48 @@ For these images, the following commands where used:
 
 You can pass a fragment shader to *glraw*, which is executed within a temporary OpenGL context. The shader gets executed when all requested image modifiers were applied, just before the image is written into its target file.
 
-#### Example
+#### Example boxblur
 
-With the following command, the input image can be blurred:
-`glraw-cmd --shader gaussblur.frag dog_on_pillows.png`
+With the following command, the input image can be horizontally blurred:
+`glraw-cmd --shader boxblur.frag --uniform boxR=vec2(32,0) image.png`
 
-Source of `gaussblur.frag`:
+Source of `boxblur.frag`:
 
 ```glsl
-#version 330
+#version 150
 
-uniform sampler2D image;
-uniform int width;
-uniform int height;
+uniform sampler2D src;
+uniform vec2 boxR = vec2(16, 16);
 
-in vec2 texCoord;
-
-layout(location = 0) out vec4 fragColor;
-
-const int blurSize = 31;
+in vec2 v_uv;
+out vec4 dst;
 
 void main()
 {   
-    vec2 texelSize = 1.0 / vec2(width, height);
+	ivec2 r = ivec2(boxR);
+	float w = 1.0 / ((r.x * 2.0 + 1) * (r.y * 2.0 + 1));
 
-    vec4 color = vec4(0.0);
-    vec2 hlim = vec2(-blurSize * 0.5 + 0.5);
+	vec2 sizei = vec2(1.0) / vec2(textureSize(src, 0));
 
-    for (int x = 0; x < blurSize; ++x) {
-        for (int y = 0; y < blurSize; ++y) {
-            vec2 offset = vec2(x, y);
+    vec4 sum = vec4(0.0);
 
-            offset += hlim;
-            offset *= texelSize;
-            
-            color += texture(image, texCoord + offset);
-        }
-    }
-    fragColor = color / (blurSize * blurSize);
+    for (int x = -r.x; x <= r.x; ++x) 
+        for (int y = -r.y; y <= r.y; ++y) 
+            sum += texture(src, v_uv + vec2(x, y) * sizei);
+
+    dst = sum * w;
 }
 ``` 
 
-| [[images/dog_on_pillow.png|alt=dog on pillow input]] | [[images/dog_on_pillow_blurred.png|alt=dog on pillow output]] |
+Note: The input image is named `src` and the default value of `boxR` is overwritten by the command line option uniform `--uniform boxR=vec2(32, 0)`, causing a horizontal blur.
+
+#### Example grayscale
+
+Command: `glraw-cmd --shader grayscale.frag image.png`
+
+#### Results
+
+| [[images/uncompressed_cat_boxblurred.png|alt=cat blurred]] | [[images/uncompressed_cat_grayscaled.png|alt=cat grayscaled]] |
 | ------------ | ------------ |
 
 
