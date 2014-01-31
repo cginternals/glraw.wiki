@@ -2,4 +2,4 @@
 * [[Use Cases]]
 * [[Supported Formats and Types]]
 * [[GLRaw File Format]]
-* [[Installation]]
+* [[Installation on Mac OS X]]
