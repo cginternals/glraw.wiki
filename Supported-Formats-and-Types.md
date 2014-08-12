@@ -2,6 +2,7 @@
 
 Usable with options `-f` or `--format`.
 
+ * `GL_RED`
  * `GL_BLUE`
  * `GL_GREEN`
  * `GL_RG`
