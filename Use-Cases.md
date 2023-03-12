@@ -6,8 +6,8 @@ You can use *glraw* to compress your textures and save memory on your graphics c
 
 |     | uncompressed | compressed |
 | ------------ | ------------ | ------------- |
-| Result | [[images/uncompressed_cat.png|alt=uncompressed cat]] [show full size capture](images/uncompressed_cat.png) | [[images/compressed_cat.png|alt=compressed cat]] [show full size capture](images/compressed_cat.png) |
-| Detail | [[images/uncompressed_cat_detail.png|alt=uncompressed cat detail]] | [[images/compressed_cat_detail.png|alt=compressed cat detail]] |
+| Result | [[images/uncompressed_cat.png]] [show full size capture](images/uncompressed_cat.png) | [[images/compressed_cat.png]] [show full size capture](images/compressed_cat.png) |
+| Detail | [[images/uncompressed_cat_detail.png]] | [[images/compressed_cat_detail.png]] |
 | Size | 1024px x 1024px, **4.00 MiB** | 1024px x 1024px, **0.50 MiB** | 
 | Format | `GL_RGB` | `GL_COMPRESSED_RGB_S3TC_DXT1_EXT` |
 | Type | `GL_UNSIGNED_BYTE` | - |
@@ -63,7 +63,7 @@ Command: `glraw-cmd --shader grayscale.frag image.png`
 
 #### Results
 
-| [[images/uncompressed_cat_boxblurred.png|alt=cat blurred]] | [[images/uncompressed_cat_grayscaled.png|alt=cat grayscaled]] |
+| [[images/uncompressed_cat_boxblurred.png]] | [[images/uncompressed_cat_grayscaled.png]] |
 | ------------ | ------------ |
 
 
